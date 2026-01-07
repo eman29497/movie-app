@@ -1,10 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 
 export default function MovieApp() {
   const [movieName, setMovieName] = useState("");
   const [price, setPrice] = useState("");
   const [list, setList] = useState([]);
+    const loadMovies = async () => {
+    const res = await fetch("/api/movies");
+    const data = await res.json();
+    setList(data);
+  };
+  useEffect(() => {
+    loadMovies();
+  }, []);
 
   const AddMovie = async () => {
     if (!movieName || !price) {
